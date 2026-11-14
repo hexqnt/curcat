@@ -77,7 +77,7 @@ impl Navigator {
         };
         let response = response.on_hover_text(hover_text);
         response.widget_info(|| {
-            egui::WidgetInfo::labeled(egui::WidgetType::Other, response.enabled(), hover_text)
+            egui::WidgetInfo::labeled(egui::Role::Unknown, response.enabled(), hover_text)
         });
         if (response.clicked() || response.dragged())
             && let Some(pointer) = response.interact_pointer_pos()

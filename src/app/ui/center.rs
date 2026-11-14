@@ -2274,7 +2274,7 @@ impl CurcatApp {
             if self.image.skip_pan_sync_once {
                 self.image.skip_pan_sync_once = false;
             } else {
-                self.image.pan = scroll_out.state.offset;
+                self.image.pan = scroll_out.state.unclamped_offset();
             }
             self.image.last_viewport_size = Some(scroll_out.inner_rect.size());
             #[cfg(feature = "testing")]

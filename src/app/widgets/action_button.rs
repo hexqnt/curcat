@@ -1,4 +1,4 @@
-use egui::{Button, Image, Response, Ui, Vec2, Widget, WidgetInfo, WidgetType};
+use egui::{Button, Image, Response, Role, Ui, Vec2, Widget, WidgetInfo};
 
 use crate::app::ui::icons::{self, Icon};
 
@@ -96,7 +96,7 @@ impl<'a> ActionButton<'a> {
 
 fn label_response(response: Response, label: Option<&str>) -> Response {
     if let Some(label) = label {
-        response.widget_info(|| WidgetInfo::labeled(WidgetType::Button, response.enabled(), label));
+        response.widget_info(|| WidgetInfo::labeled(Role::Button, response.enabled(), label));
     }
     response
 }

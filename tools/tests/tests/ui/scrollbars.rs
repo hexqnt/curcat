@@ -50,6 +50,7 @@ fn image_scrollbars_remain_stable_when_zooming_out_and_fitting() {
                     Event::MouseWheel {
                         unit: MouseWheelUnit::Point,
                         phase: TouchPhase::Move,
+                        source: egui::MouseWheelSource::Wheel,
                         delta: vec2(0.0, -12.0),
                         modifiers: Modifiers::NONE,
                     },

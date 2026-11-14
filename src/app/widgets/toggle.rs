@@ -83,7 +83,7 @@ impl Widget for ToggleRow<'_> {
                 response.mark_changed();
                 response.widget_info(|| {
                     egui::WidgetInfo::selected(
-                        egui::WidgetType::Checkbox,
+                        egui::Role::CheckBox,
                         response.enabled(),
                         *self.on,
                         self.label,
@@ -122,7 +122,7 @@ impl egui::Widget for ToggleSwitch<'_> {
             response.mark_changed();
         }
         response.widget_info(|| {
-            egui::WidgetInfo::selected(egui::WidgetType::Checkbox, ui.is_enabled(), *on, label)
+            egui::WidgetInfo::selected(egui::Role::CheckBox, ui.is_enabled(), *on, label)
         });
 
         if ui.is_rect_visible(rect) {

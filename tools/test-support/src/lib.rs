@@ -125,6 +125,7 @@ pub fn zoom(harness: &mut AppHarness, frame: u32) {
         Event::MouseWheel {
             unit: egui::MouseWheelUnit::Point,
             phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Wheel,
             delta: Vec2::new(0.0, direction * 4.0),
             modifiers: Modifiers::NONE,
         },

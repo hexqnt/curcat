@@ -12,8 +12,8 @@ categories = ["development-tools::testing"]
 
 [dependencies]
 curcat = { path = "../..", features = ["testing"] }
-egui = "0.36"
-egui_kittest = "0.36.2"
+egui = "0.37"
+egui_kittest = "0.37"
 
 [lints]
 workspace = true

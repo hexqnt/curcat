@@ -21,7 +21,7 @@ impl<T, F: Fn(T) -> &'static str> ChoiceHint<T> for F {
 /// Labels and optional hints use static dispatch; options are borrowed.
 #[must_use = "Add the choice to a UI with ui.add()."]
 pub(in crate::app) struct Choice<'a, T, L, H = NoHints> {
-    combo: ComboBox,
+    combo: ComboBox<'a>,
     selected: &'a mut T,
     values: &'a [T],
     label: L,

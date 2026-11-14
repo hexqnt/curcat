@@ -19,9 +19,9 @@ default = []
 testing = []
 
 [dependencies]
-arboard = "3.6"
-egui = "0.36"
-eframe = { version = "0.36", default-features = false, features = [
+arboard = "3.7"
+egui = "0.37"
+eframe = { version = "0.37", default-features = false, features = [
     "glow",
     "default_fonts",
     "persistence",
@@ -50,17 +50,17 @@ anyhow = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 ron = "0.12"
-toml = "1.1"
+toml = "1.2"
 directories = "6.0"
-rust_xlsxwriter = { version = "0.99", features = ["ryu"] }
-egui-file-dialog = { version = "0.15" }
+rust_xlsxwriter = { version = "0.102", features = ["ryu"] }
+egui-file-dialog = { version = "0.16" }
 rayon = "1.12"
 bincode = { version = "2.0", features = ["serde"] }
 lz4_flex = "0.14"
 crc32fast = "1.5"
 pathdiff = "0.2"
-egui_extras = { version = "0.36", features = ["svg"] }
-resvg = "0.48"
+egui_extras = { version = "0.37", features = ["svg"] }
+resvg = "0.50"
 
 [profile.release]
 opt-level = 3

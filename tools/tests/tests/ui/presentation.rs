@@ -361,3 +361,19 @@ fn polar_calibration_uses_filtered_inputs_and_focuses_after_picking() {
         );
     }
 }
+
+#[test]
+fn theme_buttons_select_dark_light_and_system_preferences() {
+    let mut harness = super::harness();
+    for (label, preference) in [
+        ("🌙", egui::ThemePreference::Dark),
+        ("☀️", egui::ThemePreference::Light),
+        ("💻", egui::ThemePreference::System),
+    ] {
+        click(&mut harness, label);
+        assert_eq!(
+            harness.ctx.options(|options| options.theme_preference),
+            preference
+        );
+    }
+}

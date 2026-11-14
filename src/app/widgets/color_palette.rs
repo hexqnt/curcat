@@ -20,7 +20,7 @@ impl Widget for ColorSwatch {
         response.widget_info(|| {
             let [r, g, b, _] = self.color.to_array();
             egui::WidgetInfo::selected(
-                egui::WidgetType::RadioButton,
+                egui::Role::RadioButton,
                 response.enabled(),
                 selected,
                 format!("RGB {r}, {g}, {b}"),

@@ -52,7 +52,7 @@ impl Widget for LanguageSelector<'_> {
                             }
                             response.widget_info(|| {
                                 egui::WidgetInfo::selected(
-                                    egui::WidgetType::RadioButton,
+                                    egui::Role::RadioButton,
                                     response.enabled(),
                                     language == *self.selected,
                                     label,

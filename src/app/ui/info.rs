@@ -146,7 +146,7 @@ impl CurcatApp {
                     ui.add_space(style::SPACE_GROUP);
                     self.ui_language_selector(ui);
                     ui.add_space(style::SPACE_GROUP);
-                    egui::widgets::global_theme_preference_switch(ui);
+                    egui::widgets::global_theme_preference_buttons(ui);
                 },
             );
 
