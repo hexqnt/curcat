@@ -39,6 +39,13 @@ Curcat — программа для извлечения числовых да�
    - `macos-aarch64` для Mac с процессором Apple silicon.
 3. Распакуйте архив и запустите `curcat` (`curcat.exe` в Windows).
 
+Для Linux в релизе также доступен AppImage. Сделайте файл исполняемым и запустите его напрямую:
+
+```bash
+chmod +x curcat-v*-linux-x86_64.AppImage
+./curcat-v*-linux-x86_64.AppImage
+```
+
 В Linux и macOS запустите Curcat из терминала в распакованном каталоге:
 
 ```bash

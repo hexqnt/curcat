@@ -39,6 +39,13 @@ Curcat is a desktop graph digitizer for extracting numerical data from plots, sc
    - `macos-aarch64` for Apple silicon Macs.
 3. Extract the archive and run `curcat` (`curcat.exe` on Windows).
 
+Linux releases also include an AppImage. Make it executable and run it directly:
+
+```bash
+chmod +x curcat-v*-linux-x86_64.AppImage
+./curcat-v*-linux-x86_64.AppImage
+```
+
 On Linux or macOS, start Curcat from a terminal in the extracted directory:
 
 ```bash

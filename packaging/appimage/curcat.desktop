@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Curcat
+Comment=Digitize curves from chart images
+Exec=curcat %f
+Icon=curcat
+Terminal=false
+Categories=Graphics;

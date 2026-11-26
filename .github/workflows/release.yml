@@ -71,6 +71,31 @@ jobs:
             zip -j "$ARCHIVE" target/release/curcat
           fi
 
+      - name: Package Linux AppImage
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          ARCH: x86_64
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          appdir="$RUNNER_TEMP/curcat.AppDir"
+          mkdir -p "$appdir"
+          cp target/release/curcat README.md "$appdir/"
+          cp packaging/appimage/AppRun packaging/appimage/curcat.desktop "$appdir/"
+          cp images/curcat_logo.png "$appdir/curcat.png"
+          chmod +x "$appdir/AppRun"
+          curl --fail --location --retry 3 --connect-timeout 15 --max-time 120 \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage \
+            --output "$RUNNER_TEMP/appimagetool.AppImage"
+          chmod +x "$RUNNER_TEMP/appimagetool.AppImage"
+          appimage="$GITHUB_WORKSPACE/curcat-${RELEASE_TAG}-${{ matrix.target }}.AppImage"
+          "$RUNNER_TEMP/appimagetool.AppImage" "$appdir" "$appimage"
+          cd "$RUNNER_TEMP"
+          "$appimage" --appimage-extract
+          test -x squashfs-root/AppRun
+          test -x squashfs-root/curcat
+          cmp "$appdir/curcat" squashfs-root/curcat
+
       - name: Package (Windows)
         if: matrix.os == 'windows-latest'
         shell: pwsh
@@ -98,7 +123,10 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: curcat-${{ github.ref_name }}-${{ matrix.target }}
-          path: curcat-${{ github.ref_name }}-${{ matrix.target }}.zip
+          path: |
+            curcat-${{ github.ref_name }}-${{ matrix.target }}.zip
+            curcat-${{ github.ref_name }}-${{ matrix.target }}.AppImage
+          if-no-files-found: error
 
   release:
     name: Publish Release
@@ -119,7 +147,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           if gh release view "$TAG_NAME" --repo "$REPO" >/dev/null 2>&1; then
-            gh release upload "$TAG_NAME" dist/*.zip --repo "$REPO" --clobber
+            gh release upload "$TAG_NAME" dist/* --repo "$REPO" --clobber
           else
-            gh release create "$TAG_NAME" dist/*.zip --repo "$REPO" --title "$TAG_NAME" --generate-notes
+            gh release create "$TAG_NAME" dist/* --repo "$REPO" --title "$TAG_NAME" --generate-notes
           fi
